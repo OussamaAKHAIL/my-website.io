@@ -1425,6 +1425,28 @@
             display: block;
         }
 
+        /* Animations are shown whole, on their own background colour */
+        .project-slide[data-seconds] {
+            background: #0d1117;
+        }
+
+        .project-slide[data-seconds] .project-image {
+            object-fit: contain;
+        }
+
+        .project-tag {
+            position: absolute;
+            top: 0.6rem;
+            left: 0.6rem;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #8b0000;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
         .slide-arrow {
             position: absolute;
             top: 50%;
@@ -2837,6 +2859,7 @@
                     "images/cubesat/2.webp",
                     "images/cubesat/3.webp"
                 ],
+                tag: "Illustrative pictures",
                 title: "Atlas-1",
                 subtitle: "CubeSat Mission: From Satellite to Ground Station",
                 date: "2026 - Present",
@@ -2851,6 +2874,9 @@
                     "images/ak-scope/3.webp",
                     "images/ak-scope/pcb.webp",
                     "images/ak-scope/pcb-power-supply.webp",
+                    "images/ak-scope/circuit-motors.webp",
+                    "images/ak-scope/circuit-remote.webp",
+                    "images/ak-scope/circuit-full.webp",
                     "images/ak-scope/4.webp",
                     "images/ak-scope/5.webp"
                 ],
@@ -2868,6 +2894,8 @@
             {
                 images: [
                     "images/chameleon/1.webp",
+                    { src: "images/chameleon/signal-processing.gif", seconds: 19 },
+                    { src: "images/chameleon/four-cases.webp", seconds: 33 },
                     "images/chameleon/2.webp",
                     "images/chameleon/3.webp",
                     "images/chameleon/4.webp"
@@ -3123,10 +3151,15 @@
             container.innerHTML = projectsData.map(entry => `
       <article class="project-card">
         <div class="project-slides">
-          ${entry.images.map((src, i) => `
-          <figure class="project-slide${i === 0 ? ' active' : ''}">
+          ${entry.images.map((image, i) => {
+                // An animation is written { src, seconds } so it can play to its end
+                const { src, seconds } = typeof image === 'string' ? { src: image } : image;
+                return `
+          <figure class="project-slide${i === 0 ? ' active' : ''}"${seconds ? ` data-seconds="${seconds}"` : ''}>
             <img src="${src}" alt="${entry.title}, picture ${i + 1} of ${entry.images.length}" class="project-image" loading="lazy">
-          </figure>`).join('')}
+          </figure>`;
+            }).join('')}
+          ${entry.tag ? `<span class="project-tag">${entry.tag}</span>` : ''}
           ${entry.images.length > 1 ? `
           <button type="button" class="slide-arrow slide-prev" aria-label="Previous picture of ${entry.title}">❮</button>
           <button type="button" class="slide-arrow slide-next" aria-label="Next picture of ${entry.title}">❯</button>` : ''}
@@ -3163,18 +3196,27 @@
                     slides[current].classList.remove('active');
                     current = (current + step + slides.length) % slides.length;
                     slides[current].classList.add('active');
+                    if (slides[current].dataset.seconds) { // play the animation from its beginning
+                        const animation = slides[current].querySelector('img');
+                        animation.src = animation.src;
+                    }
                 };
                 const play = () => {
-                    clearInterval(timer);
-                    timer = setInterval(() => {
+                    clearTimeout(timer);
+                    timer = setTimeout(() => {
                         if (!card.matches(':hover') && !card.querySelector(':focus-visible')) move(1);
-                    }, PICTURE_TIME);
+                        play();
+                    }, slides[current].dataset.seconds * 1000 || PICTURE_TIME);
                 };
 
-                card.querySelector('.slide-prev').addEventListener('click', () => move(-1));
-                card.querySelector('.slide-next').addEventListener('click', () => move(1));
+                const choose = step => {
+                    move(step);
+                    if (autoPlay) play(); // give the chosen picture its full time
+                };
+                card.querySelector('.slide-prev').addEventListener('click', () => choose(-1));
+                card.querySelector('.slide-next').addEventListener('click', () => choose(1));
                 if (!autoPlay) return;
-                // Give the chosen picture its full time once the visitor leaves the card
+                // Start counting again once the visitor leaves the card
                 card.addEventListener('mouseleave', play);
                 // Start the cards one after the other so they don't all change at once
                 setTimeout(play, n * 350);
