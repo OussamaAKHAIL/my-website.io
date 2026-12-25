@@ -12,8 +12,9 @@
 
   3. PROJECTS: Scroll to "PROJECTS DATA" section, copy an existing
      { ... } block, paste it, and change the values.
+     "images" is the list of pictures the card cycles through.
 
-  4. SKILLS: Scroll to "SKILLS DATA" section, add a new string to the array.
+  4. SKILLS: Scroll to "SKILLS DATA" section, add a new string to the right group.
 
   5. FLOATING COMPONENTS: Scroll to "FLOATING COMPONENTS DATA" section,
      copy an existing { ... } block and customize it.
@@ -28,6 +29,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OUSSAMA AK-HAIL - Portfolio</title>
+    <meta name="description" content="Electrical engineering student at FST Tangier (class of 2027) building satellite ground stations, embedded systems, RF and AI projects. Looking for a final-year internship from February 2027.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Oussama AK-HAIL - Portfolio">
+    <meta property="og:description" content="Electrical engineering student at FST Tangier (class of 2027) building satellite ground stations, embedded systems, RF and AI projects. Looking for a final-year internship from February 2027.">
+    <meta property="og:url" content="https://oussama-ak.vercel.app/">
+    <meta property="og:image" content="https://oussama-ak.vercel.app/images/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon"
         href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cropped_image-L5i446B42TYZaSZz9PEpIxzGh0UTXf.png"
         type="image/png">
@@ -72,6 +82,7 @@
                 inset 0 -1px 0 rgba(0, 0, 0, 0.04);
             --glass-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.0) 100%);
 
+            --scroll-thumb: rgba(0, 0, 0, 0.28);
             --border-color: rgba(0, 0, 0, 0.08);
             --card-bg: rgba(255, 255, 255, 0.45);
             --card-border: rgba(255, 255, 255, 0.7);
@@ -117,6 +128,7 @@
                 inset 0 -1px 0 rgba(0, 0, 0, 0.4);
             --glass-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.0) 100%);
 
+            --scroll-thumb: rgba(255, 255, 255, 0.28);
             --border-color: rgba(255, 255, 255, 0.12);
             --card-bg: rgba(20, 20, 28, 0.45);
             --card-border: rgba(255, 255, 255, 0.12);
@@ -217,6 +229,9 @@
 
         .floating-component {
             position: fixed;
+            top: 0;
+            left: 0;
+            will-change: transform, translate;
             z-index: 1;
             opacity: 0.45;
             transition: opacity 0.3s, filter 0.3s;
@@ -226,6 +241,27 @@
 
         .dark .floating-component {
             opacity: 0.65;
+        }
+
+        /* 3D antenna the visitor can push, see antenna.js */
+        .floating-antenna {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.8;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .dark .floating-antenna {
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .floating-antenna {
+                display: none;
+            }
         }
 
         .clickable-component {
@@ -298,8 +334,14 @@
             z-index: -1;
         }
 
+        /* Only shown on mobile, see the media query below */
+        .menu-dots-btn {
+            display: none;
+        }
+
         .nav-links {
             display: flex;
+            margin: 0 auto;
             gap: 0.25rem;
             flex-wrap: wrap;
         }
@@ -317,7 +359,6 @@
             position: relative;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1px solid transparent;
-            backdrop-filter: blur(0px);
         }
 
         .nav-link svg {
@@ -329,8 +370,6 @@
             color: var(--text-primary);
             background: rgba(255, 255, 255, 0.18);
             border-color: rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(16px) saturate(180%);
-            -webkit-backdrop-filter: blur(16px) saturate(180%);
             /*filter: url(#liquidGlass);*/
             box-shadow:
                 inset 0 1px 1px rgba(255, 255, 255, 0.8),
@@ -352,8 +391,6 @@
             color: var(--text-primary);
             background: rgba(255, 255, 255, 0.28);
             border-color: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(24px) saturate(200%);
-            -webkit-backdrop-filter: blur(24px) saturate(200%);
             /*filter: url(#liquidGlassActive);*/
             box-shadow:
                 inset 0 2px 4px rgba(255, 255, 255, 0.9),
@@ -415,8 +452,6 @@
             background: rgba(255, 255, 255, 0.22);
             border: 1px solid rgba(255, 255, 255, 0.55);
             cursor: pointer;
-            backdrop-filter: blur(24px) saturate(200%);
-            -webkit-backdrop-filter: blur(24px) saturate(200%);
             filter: url(#liquidGlassToggle);
             box-shadow:
                 inset 0 3px 6px rgba(0, 0, 0, 0.15),
@@ -458,7 +493,6 @@
             height: 24px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 1);
             box-shadow:
                 0 4px 8px rgba(0, 0, 0, 0.2),
@@ -546,7 +580,6 @@
             box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25),
                 0 0 0 6px var(--glass-bg),
                 inset 0 0 0 2px rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(20px);
             transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
                 box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
@@ -669,10 +702,18 @@
             overflow: hidden;
             white-space: nowrap;
             border-right: 3px solid var(--accent-primary);
-            animation: typing 4s steps(31) 1s infinite, blink-caret 0.75s step-end infinite;
-            margin-bottom: 1.25rem;
+            animation: typing 4s steps(27) 1s infinite, blink-caret 0.75s step-end infinite;
+            max-width: 100%;
+            margin: 0 auto 1.25rem;
+            text-align: left;
             font-weight: 600;
             letter-spacing: 0.3px;
+        }
+
+        @media (min-width: 768px) {
+            .typing-text {
+                margin-left: 0;
+            }
         }
 
         @keyframes typing {
@@ -684,7 +725,7 @@
 
             50%,
             90% {
-                width: 32ch
+                width: calc(27ch + 12px)
             }
         }
 
@@ -1129,7 +1170,7 @@
             padding: 1.5rem 0;
             position: relative;
             overflow-x: auto;
-            scrollbar-color: var(--accent-primary) transparent;
+            scrollbar-color: var(--scroll-thumb) transparent;
             scrollbar-width: thin;
             margin: 1rem 0;
             /* Transparent to clicks in empty areas */
@@ -1150,9 +1191,8 @@
         }
 
         .cards-grid::-webkit-scrollbar-thumb {
-            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            background: var(--scroll-thumb);
             border-radius: 6px;
-            box-shadow: 0 0 10px var(--accent-primary);
         }
 
         .cards-container {
@@ -1214,7 +1254,14 @@
             z-index: 2;
         }
 
+        .card-initial {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1c1c1e;
+        }
+
         .card-logo-container {
+            flex-shrink: 0;
             width: 52px;
             height: 52px;
             border-radius: 14px;
@@ -1226,6 +1273,13 @@
             align-items: center;
             justify-content: center;
             transition: transform 0.4s;
+        }
+
+        /* For logos that are a long word */
+        .card-logo-container.wide {
+            width: 124px;
+            padding: 0.5rem 0.65rem;
+            background: #ffffff;
         }
 
         .card-logo {
@@ -1300,41 +1354,10 @@
      KEY FIX: scroll wrappers and grid are
      pointer-events: none. Only .project-card re-enables it.
      ============================================ */
-        .projects-scroll-container {
-            width: 100%;
-            overflow-x: auto;
-            padding: 1.5rem 0;
-            scrollbar-color: var(--accent-primary) transparent;
-            scrollbar-width: thin;
-            /* Transparent to clicks in empty areas */
-            pointer-events: none;
-        }
-
-        .projects-scroll-container::-webkit-scrollbar {
-            height: 10px;
-            background-color: transparent;
-        }
-
-        .projects-scroll-container::-webkit-scrollbar-thumb {
-            background: linear-gradient(90deg, var(--nav-projects-color), var(--accent-secondary));
-            border-radius: 6px;
-            box-shadow: 0 0 10px var(--nav-projects-color);
-        }
-
         .projects-grid {
-            display: flex;
-            gap: 1.75rem;
-            padding: 0 0.5rem 1rem;
-            width: max-content;
-            align-items: stretch;
-            /* Transparent to clicks in empty areas */
-            pointer-events: none;
-        }
-
-        .project-slide {
-            min-width: 380px;
-            max-width: 380px;
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
             /* Transparent to clicks in empty areas */
             pointer-events: none;
         }
@@ -1374,14 +1397,75 @@
             border-color: var(--nav-projects-color);
         }
 
-        .project-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            display: block;
+        .project-slides {
+            aspect-ratio: 16 / 9;
             border-bottom: 1px solid var(--glass-border);
             position: relative;
+            overflow: hidden;
             z-index: 2;
+        }
+
+        .project-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .project-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.25s ease, background 0.25s ease;
+        }
+
+        .slide-prev {
+            left: 0.6rem;
+        }
+
+        .slide-next {
+            right: 0.6rem;
+        }
+
+        .project-card:hover .slide-arrow,
+        .slide-arrow:focus-visible {
+            opacity: 1;
+        }
+
+        .slide-arrow:hover {
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        /* Touch screens have no cursor, so the arrows stay visible */
+        @media (hover: none) {
+            .slide-arrow {
+                opacity: 0.8;
+            }
         }
 
         .project-content {
@@ -1434,9 +1518,28 @@
             margin-bottom: 0.35rem;
         }
 
+        .project-details {
+            margin-top: 0.6rem;
+            font-size: 0.88rem;
+        }
+
+        .project-details summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-primary);
+            width: fit-content;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
         .project-link {
             display: inline-block;
-            margin-top: 0.75rem;
             color: var(--nav-projects-color);
             text-decoration: none;
             font-weight: 600;
@@ -1454,10 +1557,15 @@
             transform: translateY(-2px);
         }
 
-        @media (max-width: 768px) {
-            .project-slide {
-                min-width: 85vw;
-                max-width: 85vw;
+        @media (max-width: 992px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .projects-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -1467,10 +1575,10 @@
      (it's a solid glass surface, not empty space)
      ============================================ */
         .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            padding: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            gap: 1.75rem 2rem;
+            padding: 1.5rem;
             background: var(--glass-bg);
             backdrop-filter: blur(24px) saturate(180%);
             -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -1499,6 +1607,19 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.4);
         }
 
+        .skill-group-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.7rem;
+        }
+
+        .skill-group-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
         .skill-tag {
             display: inline-flex;
             align-items: center;
@@ -1507,7 +1628,6 @@
             font-weight: 500;
             color: var(--text-primary);
             background: var(--glass-bg-strong);
-            backdrop-filter: blur(14px);
             border: 1px solid var(--glass-border);
             border-radius: 999px;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
@@ -1582,7 +1702,6 @@
             font-family: inherit;
             color: var(--text-primary);
             background: var(--glass-bg-strong);
-            backdrop-filter: blur(14px);
             border: 1px solid var(--glass-border);
             border-radius: 14px;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25),
@@ -2185,8 +2304,6 @@
                 padding: 0;
                 z-index: 1001;
                 outline: none;
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
             }
 
             .menu-dots-btn:hover {
@@ -2225,9 +2342,7 @@
                 left: 0;
                 width: 100%;
                 flex-direction: column;
-                background: var(--glass-bg-strong);
-                backdrop-filter: blur(30px) saturate(180%);
-                -webkit-backdrop-filter: blur(30px) saturate(180%);
+                background: var(--bg-secondary);
                 border: 1px solid var(--glass-border);
                 border-radius: 20px;
                 box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
@@ -2297,8 +2412,7 @@
      Scrollable areas need pointer-events for scrolling.
      We use a JS approach for the scroll containers.
      ============================================ */
-        .cards-grid.scrollable,
-        .projects-scroll-container.scrollable {
+        .cards-grid.scrollable {
             pointer-events: auto;
         }
     </style>
@@ -2352,8 +2466,6 @@
 
 <body>
     <canvas id="starCanvas"></canvas>
-    <canvas id="tickCanvas"
-        style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-8; pointer-events:none;"></canvas>
     <div id="floatingComponents"></div>
 
     <nav class="navbar">
@@ -2450,7 +2562,7 @@
     <section id="home" class="hero">
         <div class="profile-container">
             <div class="profile-image-container">
-                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ZmGuzR3wEiFvP8ZRY78ob0tJ5p0x08.png"
+                <img src="images/profile.webp"
                     alt="OUSSAMA AK-HAIL" class="profile-image">
                 <div class="profile-links">
                     <a href="https://www.linkedin.com/in/oussama-ak-hail-973ab7235/" target="_blank"
@@ -2464,7 +2576,7 @@
                         </svg>
                         Visit my LinkedIn
                     </a>
-                    <a href="Oussama AK-HAIL latex.pdf" download class="profile-link cv-link">
+                    <a href="cv/Oussama_AK-HAIL_CV_EN.pdf" download class="profile-link cv-link">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                             class="cv-icon">
@@ -2474,7 +2586,19 @@
                             <line x1="16" y1="17" x2="8" y2="17"></line>
                             <polyline points="10 9 9 9 8 9"></polyline>
                         </svg>
-                        Read my CV
+                        CV in English
+                    </a>
+                    <a href="cv/Oussama_AK-HAIL_CV_FR.pdf" download class="profile-link cv-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="cv-icon">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span lang="fr">CV en français</span>
                     </a>
                     <a href="https://github.com/OussamaAKHAIL" target="_blank" class="profile-link github-link">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
@@ -2490,14 +2614,14 @@
                 <h1 class="name">OUSSAMA AK-HAIL</h1>
                 <div class="typing-text">I'm an electrical engineer!</div>
                 <p class="intro-text">
-                    Hello, my name is Oussama AK-HAIL. I hold a (DUT) in electrical engineering as a "technicien
-                    superieur" and an (LP) in "Automatisme et gestion technique des batiments". Currently, I'm dedicated
-                    to furthering my education in electrical engineering and industrial management (GEMI) as an
-                    engineering student.
+                    I'm a third-year Electrical Engineering and Industrial Management (GEMI) student at FST Tangier,
+                    class of 2027, looking for a 4 to 6 month final-year internship from February 2027 in automation,
+                    embedded systems, telecommunications or automotive.
                     <br><br>
-                    I'm curious, creative, eager to learn, enjoy working with others, and take my responsibilities
-                    seriously. I've gained valuable experiences to grow my communication, problem-solving, and expertise
-                    through attending forums, workshops, and conferences.
+                    I like building complete systems, from the hardware to the software: a ground station that listens
+                    to the ISS, a telescope that points itself at the sky, and an AI that recognises radio jamming and
+                    picks the right countermeasure. Before engineering school I earned a DUT in electrical engineering
+                    and a professional bachelor's in automation and building management.
                 </p>
             </div>
         </div>
@@ -2528,13 +2652,7 @@
 
         <section id="projects" class="section">
             <h2 class="section-title">Projects</h2>
-            <div class="scroll-wrapper">
-                <button class="scroll-arrow left-arrow" onclick="scrollLeftBtn('projectsScrollContainer')">❮</button>
-                <div class="projects-scroll-container" id="projectsScrollContainer">
-                    <div class="projects-grid" id="projectsGrid"></div>
-                </div>
-                <button class="scroll-arrow right-arrow" onclick="scrollRightBtn('projectsScrollContainer')">❯</button>
-            </div>
+            <div class="projects-grid" id="projectsGrid"></div>
         </section>
 
         <section id="skills" class="section">
@@ -2576,7 +2694,7 @@
     </div>
 
     <footer class="footer">
-        <p>&copy; 2024 OUSSAMA AK-HAIL | Electrical Engineer | Email: <a
+        <p>&copy; <span id="year">2026</span> OUSSAMA AK-HAIL | Electrical Engineer | Email: <a
                 href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#107;&#46;&#111;&#117;&#115;&#115;&#97;&#109;&#97;&#49;&#54;&#48;&#52;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#97;&#107;&#46;&#111;&#117;&#115;&#115;&#97;&#109;&#97;&#49;&#54;&#48;&#52;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a>
             | Phone: 0609907353</p>
         <span class="destruct-container">
@@ -2606,7 +2724,7 @@
                 logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/fstt-YBiT0jj4TSd0mXLkMFt8mV5FqTwkl6.png",
                 school: "Faculty of Science and Technology Tangier",
                 degree: "Engineering program in Electrical Engineering and Industrial Management",
-                date: "Sep 2023 - Jul 2026",
+                date: "Sep 2023 - 2027",
                 skills: ["Currently pursuing an engineering degree with focus on electrical engineering and industrial management."]
             },
             {
@@ -2640,23 +2758,32 @@
         const experienceData = [
             {
                 logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/orange-BDb5113mOo7jH9YElrLB2Vz0PtzOe1.png",
-                company: "Orange Digital Center",
-                role: "VTOL v-1604",
-                date: "Jul 2025 - Aug 2025",
-                descriptionHTML: `<ul><li>end-to-end development of a custom VTOL aircraft V-1604, built entirely from scratch.</li><li>still under development</li></ul>`
+                company: "Orange Morocco",
+                role: "Engineering Intern - Satellite Communications Ground Station",
+                date: "Aug 2026 - Sep 2026",
+                descriptionHTML: `<ul><li>Built a ground station for satellite communications with VHF/UHF Yagi and dual-band Arrow antennas.</li><li>Used a motorized mount controlled through the GS-232B protocol.</li></ul>`
+            },
+            {
+                logo: "images/logos/tarheel.webp",
+                wideLogo: true,
+                company: "Tarheel Technology",
+                role: "Electrical Engineering Consultant (remote)",
+                date: "Dec 2025",
+                descriptionHTML: `<ul><li>Reviewed technical datasheets and ADAS for a truck-tracking startup.</li><li>Improved modules of the solution.</li></ul>`
             },
             {
                 logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/robo-aDk3yXczoT7Q4DxeCY3XIkcceXhKHo.png",
                 company: "RoboTech FSTT",
-                role: "president",
-                date: "Oct 2025 - Present",
-                descriptionHTML: `<ul><li>Worked on technical projects related to robotics and automation.</li><li>Developed solutions involving embedded systems and electronics.</li></ul>`
+                role: "President",
+                date: "Oct 2025 - 2026",
+                descriptionHTML: `<ul><li>Led the robotics club for the 2025-2026 year.</li><li>Organized the first edition of the Arduino Final Challenge (AFC) in 2026.</li></ul>`
             },
             {
-                logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/orange-BDb5113mOo7jH9YElrLB2Vz0PtzOe1.png",
-                company: "Orange Digital Center",
-                role: "Autoguided Telescope Project",
-                date: "Jul 2024 - Aug 2024",
+                logo: "images/logos/moussasoft.webp",
+                wideLogo: true,
+                company: "Moussasoft",
+                role: "Engineering Intern - Autoguided Telescope",
+                date: "Jul 2024 - Sep 2024",
                 descriptionHTML: `<ul><li>Developed an autoguided Dobsonian telescope from scratch with celestial tracking capabilities</li><li>Implemented three operating modes:<ul><li><strong>Online Mode</strong></li><li><strong>Catalog Mode</strong></li><li><strong>Manual Mode</strong></li></ul></li></ul>`
             },
             {
@@ -2677,44 +2804,115 @@
                 logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gl-MhejMraRokejDoXfU2SWjBtxWKSiMM.png",
                 company: "GreenLab Fablab Tanger",
                 role: "Member",
-                date: "Oct 2023 - Present",
+                date: "Oct 2023 - 2026",
                 descriptionHTML: `<p>Participated in a collaborative maker space focusing on innovation and prototyping.</p>`
             },
             {
                 logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/hsb-sI68qYJNvfdkvR0uxK7xeek4u7BAYG.png",
-                company: "Belhassan - HSB",
-                role: "Automatician",
-                date: "Apr 2023 - May 2023",
-                descriptionHTML: `<ul><li>Automated and supervised a reverse osmosis system.</li><li>Improved system performance through engineering solutions.</li></ul>`
+                company: "Les Huileries du Souss Belhassan",
+                role: "Graduation Project Intern - Automation and Supervision",
+                date: "Apr 2023 - Jun 2023",
+                descriptionHTML: `<ul><li>Automated and supervised a reverse osmosis system.</li><li>Modified some of the system components.</li></ul>`
             },
             {
                 logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/agri-IcPUYCGkj4jjkpTSSI0U0iG3iUhasK.png",
                 company: "AGRI 4.0",
-                role: "Electronic Technician",
-                date: "Apr 2022 - May 2022",
-                descriptionHTML: `<ul><li>Designed a GSM-based Smart Irrigation system.</li><li>Developed a Modbus RTU configuration and monitoring software.</li></ul>`
+                role: "Graduation Project Intern - Smart Irrigation",
+                date: "Apr 2022 - Jun 2022",
+                descriptionHTML: `<ul><li>Reverse engineered an embedded system and integrated it into a smart irrigation system over GSM.</li><li>Designed an HMI for Modbus RTU configuration.</li></ul>`
             },
             {
                 logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/sews-Qmw2GMrN4sam2H67k8cdPnMQ65GE5J.png",
                 company: "SEWS Maroc",
-                role: "Maintenance Technician",
-                date: "Aug 2021",
-                descriptionHTML: `<ul><li>Conducted maintenance on industrial equipment.</li><li>Gained hands-on experience in troubleshooting and repair.</li></ul>`
+                role: "Maintenance Intern - Packaging Improvement",
+                date: "Aug 2021 - Sep 2021",
+                descriptionHTML: `<ul><li>Analyzed the packaging process during an observation internship.</li><li>Improved the storage of electrical wiring harnesses to protect the grommets.</li></ul>`
             }
         ];
 
         const projectsData = [
             {
-                image: "https://raw.githubusercontent.com/OussamaAKHAIL/EchoStrike/main/media/logo-V2.jpeg",
+                images: [
+                    "images/cubesat/1.webp",
+                    "images/cubesat/2.webp",
+                    "images/cubesat/3.webp"
+                ],
+                title: "Atlas-1",
+                subtitle: "CubeSat Mission: From Satellite to Ground Station",
+                date: "2026 - Present",
+                summary: "RF Team Lead: I lead the team designing the radio links between the satellite and its ground station.",
+                links: [],
+                detailsHTML: `<ul><li><strong>Onboard:</strong> Design of the radio communication system carried by the satellite.</li><li><strong>On the ground:</strong> Design of the matching ground station.</li></ul>`
+            },
+            {
+                images: [
+                    "images/ak-scope/1.webp",
+                    "images/ak-scope/2.webp",
+                    "images/ak-scope/3.webp",
+                    "images/ak-scope/pcb.webp",
+                    "images/ak-scope/pcb-power-supply.webp",
+                    "images/ak-scope/4.webp",
+                    "images/ak-scope/5.webp"
+                ],
+                title: "AK-SCOPE",
+                subtitle: "Autoguided Dobsonian Telescope, Moussasoft",
+                date: "Jul 2024 - Sep 2024",
+                summary: "An open-source telescope with a motorized mount that points itself at the star you choose and tracks it.",
+                links: [
+                    { text: "GitHub", url: "https://github.com/OussamaAKHAIL/AK-SCOPE" },
+                    { text: "LinkedIn", url: "https://www.linkedin.com/feed/update/urn:li:activity:7276591338177933314/" },
+                    { text: "Instructables", url: "https://www.instructables.com/Autoguided-Telescope/" }
+                ],
+                detailsHTML: `<ul><li><strong>Online Mode:</strong> Computes altitude and azimuth using sidereal time for accurate tracking.</li><li><strong>Offline Mode:</strong> Offers a list of 20 preloaded celestial objects for easy observation without external data.</li><li><strong>Manual Mode:</strong> Provides direct user control for personalized exploration.</li></ul>`
+            },
+            {
+                images: [
+                    "images/chameleon/1.webp",
+                    "images/chameleon/2.webp",
+                    "images/chameleon/3.webp",
+                    "images/chameleon/4.webp"
+                ],
+                title: "Chameleon",
+                subtitle: "Cognitive Anti-Jamming for Tactical Radio Links",
+                date: "2026",
+                summary: "An AI system that detects a radio jammer, recognises its type and adapts the link to keep it alive. Built with Anass KRIM.",
+                links: [
+                    { text: "GitHub", url: "https://github.com/OussamaAKHAIL/Chameleon" }
+                ],
+                detailsHTML: `<ul><li><strong>Detection:</strong> Tells apart spot, sweep, pulse and barrage jamming, or no jamming, from a 0.82 ms slice of spectrum.</li><li><strong>Models:</strong> An SVM on 22 physical signal features, compared with a CNN on the raw spectrogram.</li><li><strong>Accuracy:</strong> 98.4% on the synthetic test set, with a model of only 41 KB.</li><li><strong>Response:</strong> A decision engine retires channels, hops around the sweep, transmits in the gaps or relays through a drone.</li><li><strong>Result:</strong> 86% average goodput in simulation, against 53% with no reaction.</li></ul>`
+            },
+            {
+                images: [
+                    "images/ground-station/1.webp",
+                    "images/ground-station/2.webp",
+                    "images/ground-station/3.webp",
+                    "images/ground-station/4.webp"
+                ],
+                title: "Automated Amateur Ground Station for ISS Communication",
+                subtitle: "Faculté des Sciences et Techniques de Tanger",
+                date: "May 2026 - Jun 2026",
+                summary: "A ground station that tracks the International Space Station and receives its VHF signal on 145.800 MHz.",
+                links: [
+                    { text: "GitHub", url: "https://github.com/OussamaAKHAIL/Ground-station-for-satellite-communication" },
+                    { text: "LinkedIn", url: "https://www.linkedin.com/in/oussama-ak-hail-973ab7235/details/experience/" }
+                ],
+                detailsHTML: `<ul><li><strong>Antenna Conception:</strong> Designed and optimized a 6-element Cross-Yagi antenna using MMANA-GAL software, featuring right-hand circular polarization (RHCP) and impedance matching via a parallel short-circuited stub.</li><li><strong>Signal Reception:</strong> Built a complete NBFM reception chain using an RTL-SDR receiver and a Low-Noise Amplifier (LNA), utilizing Gpredict software for real-time Doppler shift correction (±3.7 kHz).</li><li><strong>Automated Tracking:</strong> Integrated a motorized mount controlled by an Arduino, interfacing directly with the Stellarium API for precise real-time azimuth and elevation tracking during ISS passes.</li><li><strong>Next version:</strong> Continued at Orange Morocco with a dual-band VHF/UHF Arrow antenna and a GS-232B motorized mount.</li></ul>`
+            },
+            {
+                images: [
+                    "images/echostrike/1.webp",
+                    "images/echostrike/2.webp",
+                    "images/echostrike/3.webp",
+                    "images/echostrike/4.webp"
+                ],
                 title: "EchoStrike",
                 subtitle: "Acoustic Side-Channel Analysis",
                 date: "2026",
-                link: "https://github.com/OussamaAKHAIL/EchoStrike",
-                linkText: "View source code on GitHub",
-                descriptionHTML: `
-        <p>Developed an end-to-end MATLAB pipeline that analyzes keyboard typing sounds to identify pressed keys using digital signal processing and machine learning.</p>
-
-        <ul>
+                summary: "A MATLAB pipeline that identifies which keyboard keys were pressed from the sound of typing.",
+                links: [
+                    { text: "GitHub", url: "https://github.com/OussamaAKHAIL/EchoStrike" }
+                ],
+                detailsHTML: `<ul>
             <li><strong>Audio Processing:</strong> Automated segmentation of raw typing recordings into individual keystrokes.</li>
 
             <li><strong>Feature Extraction:</strong> Applied FFT analysis, normalization, and data augmentation to prepare AI-ready datasets.</li>
@@ -2726,59 +2924,66 @@
             <li><strong>Performance:</strong> Achieved approximately 71% accuracy using only raw acoustic data.</li>
 
             <li><strong>Focus:</strong> Demonstrates signal processing, machine learning, and cybersecurity research through acoustic side-channel analysis.</li>
-        </ul>
-    `
+        </ul>`
             },
             {
-                image: "https://raw.githubusercontent.com/OussamaAKHAIL/Yagi_145.8MHz/main/porto/ChatGPT Image Jul 7, 2026, 01_51_14 AM.png", // Replace with an actual image URL of your Cross-Yagi or CAD model
-                title: "Automated Amateur Ground Station for ISS Communication",
-                subtitle: "Faculté des Sciences et Techniques de Tanger",
-                date: "5/2026 - 6/2026",
-                link: "https://github.com/OussamaAKHAIL/Yagi_145.8MHz", // Replace with your project link or GitHub repository if available
-                linkText: "View project details",
-                descriptionHTML: `<p>Designed and developed an automated amateur ground station to receive VHF radio signals (145.800 MHz) from the International Space Station (ISS). The project encompasses theoretical study, 3D CAD modeling, and the integration of hardware and software systems:</p><ul><li><strong>Antenna Conception:</strong> Designed and optimized a 6-element Cross-Yagi antenna using MMANA-GAL software, featuring right-hand circular polarization (RHCP) and impedance matching via a parallel short-circuited stub.</li><li><strong>Signal Reception:</strong> Built a complete NBFM reception chain using an RTL-SDR receiver and a Low-Noise Amplifier (LNA), utilizing Gpredict software for real-time Doppler shift correction (±3.7 kHz).</li><li><strong>Automated Tracking:</strong> Integrated a motorized mount controlled by an Arduino, interfacing directly with the Stellarium API for precise real-time azimuth and elevation tracking during ISS passes.</li></ul>`
+                images: [
+                    "images/aktex/1.webp",
+                    "images/aktex/2.webp",
+                    "images/aktex/3.webp"
+                ],
+                title: "AkTeX",
+                subtitle: "Offline LaTeX Editor for Windows",
+                date: "2026",
+                summary: "A desktop LaTeX editor that works fully offline, with a live PDF preview. Built with Electron and TypeScript.",
+                links: [
+                    { text: "GitHub", url: "https://github.com/OussamaAKHAIL/aktex" }
+                ],
+                detailsHTML: `<ul><li><strong>Compilation:</strong> Finds MiKTeX or TeX Live automatically and compiles in one click, with a live log.</li><li><strong>SyncTeX:</strong> Jumps from the code to the matching place in the PDF, and back.</li><li><strong>Writing tools:</strong> Autocomplete, formula editor, image inserter and document outline.</li><li><strong>Projects:</strong> Autosave, file tree, and ZIP import and export compatible with Overleaf.</li></ul>`
             },
             {
-                image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/telescopel.jpg-fkNyTsDyB4yO0l9YffFPuo7eurUzaZ.jpeg",
-                title: "Autoguided Dobsonian Telescope Project",
+                images: [
+                    "images/vtol/1.webp",
+                    "images/vtol/2.webp",
+                    "images/vtol/3.webp",
+                    "images/vtol/4.webp",
+                    "images/vtol/5.webp"
+                ],
+                title: "VTOL Aircraft V-1604",
                 subtitle: "Orange Digital Center",
-                date: "Jul 2024 - Aug 2024",
-                link: "https://www.instructables.com/Autoguided-Telescope/",
-                linkText: "View detailed guide on Instructables",
-                descriptionHTML: `<p>Developed an autoguided Dobsonian telescope with a motorized mount for precise celestial tracking. The system includes three operating modes:</p><ul><li><strong>Online Mode:</strong> Computes altitude and azimuth using sidereal time for accurate tracking.</li><li><strong>Offline Mode:</strong> Offers a list of 20 preloaded celestial objects for easy observation without external data.</li><li><strong>Manual Mode:</strong> Provides direct user control for personalized exploration.</li></ul>`
+                date: "Jul 2025 - Present",
+                summary: "A vertical take-off and landing aircraft designed and built entirely from scratch. Still in progress.",
+                links: [],
+                detailsHTML: `<ul><li><strong>Aerodynamics:</strong> Wing sizing based on calculated performance requirements.</li><li><strong>Mechanics:</strong> Design of the airframe and structural parts.</li><li><strong>Flight control:</strong> Development and tuning of the control system, with PID stabilization.</li><li><strong>Embedded:</strong> Onboard programming and a custom remote controller.</li></ul>`
             },
             {
-                image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/datalog-D4G4JxQfywLoirJ7HkpNOTepZhqNjd.png",
+                images: ["images/irrigation/1.webp"],
                 title: "Remote Management System for Smart Irrigation",
                 subtitle: "AGRI 4.0",
                 date: "Apr 2022 - Jun 2022",
-                link: "",
-                linkText: "",
-                descriptionHTML: `<ul><li>Developed a GSM-based smart irrigation system that enables remote and automated water management using the Modbus RTU protocol.</li><li>Reverse-engineered a data logger's Modbus registers using Modbus Poll and official software to extract sensor readings and send control signals.</li><li>Created a custom GUI in Python (Tkinter and PySerial) for easy system monitoring and configuration.</li><li>Programmed an Arduino to handle AT commands for SMS communication and implemented a CRC-based error detection system over RS485.</li><li>Integrated safety features, including water flow sensors and an SMS alert system to detect failures and notify users.</li></ul>`
+                summary: "Remote and automated water management for farms, controlled by SMS over GSM and Modbus RTU.",
+                links: [],
+                detailsHTML: `<ul><li>Developed a GSM-based smart irrigation system that enables remote and automated water management using the Modbus RTU protocol.</li><li>Reverse-engineered a data logger's Modbus registers using Modbus Poll and official software to extract sensor readings and send control signals.</li><li>Created a custom GUI in Python (Tkinter and PySerial) for easy system monitoring and configuration.</li><li>Programmed an Arduino to handle AT commands for SMS communication and implemented a CRC-based error detection system over RS485.</li><li>Integrated safety features, including water flow sensors and an SMS alert system to detect failures and notify users.</li></ul>`
             },
             {
-                image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/tri-p52tZr1qDuwGx7JP79PXiiZLjbFcc2.png",
+                images: ["images/sorting/1.webp"],
                 title: "AI and AR-Based Sorting Machine",
                 subtitle: "Ecole Superieure de Technologie Agadir",
                 date: "Nov 2021 - Apr 2022",
-                link: "",
-                linkText: "",
-                descriptionHTML: `<ul><li>Designed a sorting machine using artificial intelligence to classify fresh and rotten apples.</li><li>Integrated Augmented Reality (AR) for supervision, enabling users to monitor and interact with the system.</li><li>Used Modbus TCP/IP for real-time machine control and data transmission.</li></ul>`
+                summary: "A machine that sorts fresh and rotten apples with AI, supervised through an augmented reality app.",
+                links: [],
+                detailsHTML: `<ul><li>Designed a sorting machine using artificial intelligence to classify fresh and rotten apples.</li><li>Integrated Augmented Reality (AR) for supervision, enabling users to monitor and interact with the system.</li><li>Used Modbus TCP/IP for real-time machine control and data transmission.</li></ul>`
             }
         ];
 
-        const skillsData = [
-            "Modbus RTU", "Tkinter", "Computer-Aided Design (CAD)", "Onshape",
-            "Schneider Unity Pro", "Schneider SoMachine", "Allen Bradley RSLogix 5000",
-            "PLC Allen Bradley", "PLC Schneider", "Siemens TIA Portal",
-            "Siemens S7-1200 PLC & HMI", "VHDL", "Field-Programmable Gate Arrays (FPGA)",
-            "Networking Software", "Web Development", "Databases",
-            "Technical Building Management", "Automation", "Industrial Supervision",
-            "PLC Siemens", "HMI Programming", "Electronics", "Modbus",
-            "Graphical User Interface (GUI)", "Global System for Mobile Communications (GSM)",
-            "MQTT", "Citect", "Python (Programming Language)", "Internet of Things (IoT)",
-            "Artificial Intelligence (AI)", "Augmented Reality (AR)", "Electrical Engineering"
-        ];
+        const skillsData = {
+            "Industrial Automation": ["Siemens TIA Portal", "Siemens S7-1200 PLC & HMI", "Schneider Unity Pro", "Schneider SoMachine", "Allen Bradley RSLogix 5000", "HMI Programming", "Citect", "Industrial Supervision", "Technical Building Management"],
+            "Embedded Systems & Electronics": ["Arduino", "ESP32", "STM32", "Raspberry Pi", "FPGA", "VHDL", "Electronics"],
+            "RF & Communications": ["SDR", "VHF/UHF", "Yagi Antennas", "GSM", "Modbus RTU/TCP", "RS-485", "MQTT", "Internet of Things (IoT)", "Networking Software"],
+            "AI & Signal Processing": ["Machine Learning", "SVM", "Computer Vision", "Signal Processing", "MATLAB"],
+            "Software": ["Python", "C / C++", "TypeScript", "Electron", "Tkinter", "Web Development", "Databases", "Augmented Reality (AR)", "Git"],
+            "Design": ["Onshape", "Computer-Aided Design (CAD)"]
+        };
 
         const specialComponents = [
             {
@@ -2819,8 +3024,8 @@
                 width: 80, height: 80, class: 'normal-floating'
             },
             {
-                src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-bVPnyrUOLq4Suv28ok3AvdqeJhiDHx.png",
-                width: 80, height: 80, class: 'normal-floating'
+                src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-MpUhBXrAOAQBo3bIHMEs0pDD7Wb1dt.png",
+                width: 110, height: 110, class: 'normal-floating'
             },
             {
                 src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%284%29-ioUveaiu9zutE3474jvTsCkdU0I0eO.png",
@@ -2829,10 +3034,6 @@
                     title: "Mr. Quackstronaut",
                     description: "Congratulations! You have just discovered the rare Quackstronaut! Unfortunately, it does absolutely nothing. But hey, at least now you can say you've clicked on a duck in space."
                 }
-            },
-            {
-                src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-MpUhBXrAOAQBo3bIHMEs0pDD7Wb1dt.png",
-                width: 110, height: 110, class: 'normal-floating'
             },
             {
                 src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-kAjN722F3XyCnloNgQLdY4bS6cOsG8.png",
@@ -2851,16 +3052,16 @@
                 }
             },
             {
-                src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-W7Y5E4DlTeVXRkdgmDLxHfJKFS7gDr.png",
-                width: 90, height: 90, class: 'normal-floating'
-            },
-            {
                 src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ZSVPF5ZpbF2JKLEAdNywNcDKbDtNuG.png",
                 width: 80, height: 80, class: 'normal-floating',
                 modalInfo: {
                     title: "The Forgotten Telescope",
                     description: `NASA Rejected This Design... For Obvious Reasons. but hey you can buy one from here : <a class="pizza-link" href="https://ak-space-technologie-store.vercel.app/" target="_blank" rel="noopener noreferrer">AK-space technologie store</a>`
                 }
+            },
+            {
+                src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-W7Y5E4DlTeVXRkdgmDLxHfJKFS7gDr.png",
+                width: 90, height: 90, class: 'normal-floating'
             }
         ];
 
@@ -2903,8 +3104,8 @@
             container.innerHTML = experienceData.map(entry => `
       <div class="card">
         <div class="card-header">
-          <div class="card-logo-container">
-            <img src="${entry.logo}" alt="${entry.company} Logo" class="card-logo">
+          <div class="card-logo-container${entry.wideLogo ? ' wide' : ''}">
+            ${entry.logo ? `<img src="${entry.logo}" alt="${entry.company} Logo" class="card-logo">` : `<span class="card-initial" aria-hidden="true">${entry.company[0]}</span>`}
           </div>
           <div>
             <h3 class="card-title">${entry.company}</h3>
@@ -2920,25 +3121,73 @@
         function renderProjects() {
             const container = document.getElementById('projectsGrid');
             container.innerHTML = projectsData.map(entry => `
-      <div class="project-slide">
-        <div class="project-card">
-          <img src="${entry.image}" alt="${entry.title}" class="project-image">
-          <div class="project-content">
-            <h3 class="project-title">${entry.title}</h3>
-            <div class="project-subtitle">${entry.subtitle}</div>
-            <span class="project-date">${entry.date}</span>
-            <div class="project-description">${entry.descriptionHTML}</div>
-            ${entry.link ? `<a href="${entry.link}" target="_blank" class="project-link">${entry.linkText || 'View Project'}</a>` : ''}
-          </div>
+      <article class="project-card">
+        <div class="project-slides">
+          ${entry.images.map((src, i) => `
+          <figure class="project-slide${i === 0 ? ' active' : ''}">
+            <img src="${src}" alt="${entry.title}, picture ${i + 1} of ${entry.images.length}" class="project-image" loading="lazy">
+          </figure>`).join('')}
+          ${entry.images.length > 1 ? `
+          <button type="button" class="slide-arrow slide-prev" aria-label="Previous picture of ${entry.title}">❮</button>
+          <button type="button" class="slide-arrow slide-next" aria-label="Next picture of ${entry.title}">❯</button>` : ''}
         </div>
-      </div>
+        <div class="project-content">
+          <h3 class="project-title">${entry.title}</h3>
+          <div class="project-subtitle">${entry.subtitle}</div>
+          <span class="project-date">${entry.date}</span>
+          <p class="project-description">${entry.summary}</p>
+          <details class="project-details">
+            <summary>More details</summary>
+            <div class="project-description">${entry.detailsHTML}</div>
+          </details>
+          ${entry.links.length ? `<div class="project-links">${entry.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="${entry.title} on ${link.text}">${link.text}</a>`).join('')}</div>` : ''}
+        </div>
+      </article>
     `).join('');
+        }
+
+        // Each project card changes picture every PICTURE_TIME milliseconds.
+        // It pauses while the visitor is on the card, where two arrows let
+        // them choose the picture themselves.
+        const PICTURE_TIME = 3500;
+
+        function initProjectSlides() {
+            const autoPlay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('.project-card').forEach((card, n) => {
+                const slides = card.querySelectorAll('.project-slide');
+                if (slides.length < 2) return;
+                let current = 0;
+                let timer;
+
+                const move = step => {
+                    slides[current].classList.remove('active');
+                    current = (current + step + slides.length) % slides.length;
+                    slides[current].classList.add('active');
+                };
+                const play = () => {
+                    clearInterval(timer);
+                    timer = setInterval(() => {
+                        if (!card.matches(':hover') && !card.querySelector(':focus-visible')) move(1);
+                    }, PICTURE_TIME);
+                };
+
+                card.querySelector('.slide-prev').addEventListener('click', () => move(-1));
+                card.querySelector('.slide-next').addEventListener('click', () => move(1));
+                if (!autoPlay) return;
+                // Give the chosen picture its full time once the visitor leaves the card
+                card.addEventListener('mouseleave', play);
+                // Start the cards one after the other so they don't all change at once
+                setTimeout(play, n * 350);
+            });
         }
 
         function renderSkills() {
             const container = document.getElementById('skillsContainer');
-            container.innerHTML = skillsData.map(skill => `
-      <span class="skill-tag">${skill}</span>
+            container.innerHTML = Object.entries(skillsData).map(([group, skills]) => `
+      <div class="skill-group">
+        <h3 class="skill-group-title">${group}</h3>
+        <div class="skill-group-tags">${skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}</div>
+      </div>
     `).join('');
         }
 
@@ -2951,8 +3200,7 @@
         // ============================================================
         function initScrollContainerFix() {
             const scrollContainers = [
-                document.getElementById('cardsGrid'),
-                document.getElementById('projectsScrollContainer')
+                document.getElementById('cardsGrid')
             ];
 
             scrollContainers.forEach(container => {
@@ -3053,8 +3301,7 @@
                 img.height = randomComponent.height;
                 img.className = 'floating-component';
                 img.alt = "Electronic component";
-                img.style.left = `${Math.random() * window.innerWidth}px`;
-                img.style.top = `${Math.random() * window.innerHeight}px`;
+                img.style.translate = `${Math.random() * window.innerWidth}px ${Math.random() * window.innerHeight}px`;
                 img.dataset.speedX = (Math.random() - 0.5) * 0.5;
                 img.dataset.speedY = (Math.random() - 0.5) * 0.5;
                 img.dataset.rotation = Math.random() * 360;
@@ -3075,8 +3322,7 @@
                     img.dataset.clickableId = index;
                 }
 
-                img.style.left = `${Math.random() * window.innerWidth}px`;
-                img.style.top = `${Math.random() * window.innerHeight}px`;
+                img.style.translate = `${Math.random() * window.innerWidth}px ${Math.random() * window.innerHeight}px`;
                 img.dataset.speedX = (Math.random() - 0.5) * 0.5;
                 img.dataset.speedY = (Math.random() - 0.5) * 0.5;
                 img.dataset.rotationSpeed = (Math.random() - 0.5) * 1;
@@ -3125,8 +3371,7 @@
         function animateFloatingComponents() {
             const components = document.querySelectorAll('.floating-component');
             components.forEach(component => {
-                let x = parseFloat(component.style.left);
-                let y = parseFloat(component.style.top);
+                let [x, y = 0] = component.style.translate.split(' ').map(parseFloat);
                 let rotation = parseFloat(component.dataset.rotation);
                 x += parseFloat(component.dataset.speedX);
                 y += parseFloat(component.dataset.speedY);
@@ -3135,8 +3380,7 @@
                 if (x > window.innerWidth) x = -component.width;
                 if (y < -component.height) y = window.innerHeight;
                 if (y > window.innerHeight) y = -component.height;
-                component.style.left = `${x}px`;
-                component.style.top = `${y}px`;
+                component.style.translate = `${x}px ${y}px`;
                 component.style.transform = `rotate(${rotation}deg)`;
                 component.dataset.rotation = rotation;
             });
@@ -3223,150 +3467,6 @@
             window.updateStarField = function (theme) { initStars(theme === 'dark'); };
         }
 
-        function initTickField() {
-            const canvas = document.getElementById('tickCanvas');
-            const ctx = canvas.getContext('2d');
-
-            // --- EASY CONFIGURATION ---
-            // You can easily change the symbols or color opacity here
-            window.tickConfig = {
-                symbols: ['+', '*', '/', '-', '|', ';', '<'], // The characters to randomly pick from
-                colorLight: 'rgba(0, 0, 0, 0)',     // Color in light mode
-                colorDark: 'rgba(255, 255, 255, 0)',  // Color in dark mode
-                activeColorLight: 'rgba(59, 130, 246, 1)', // Highlight color near mouse
-                activeColorDark: 'rgba(0, 255, 255, 0.8)',
-                fontSize: 10,         // Size of the symbol
-                spacing: 35,          // Distance between symbols
-                mouseRadius: 50,     // How far the mouse affects the grid
-                scaleForce: 1.4       // How much they scale up near the mouse
-            };
-
-            let ticks = [];
-            let mouse = { x: -1000, y: -1000 };
-
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-                initGrid();
-            }
-
-            function initGrid() {
-                ticks = [];
-                const cols = Math.ceil(canvas.width / window.tickConfig.spacing) + 1;
-                const rows = Math.ceil(canvas.height / window.tickConfig.spacing) + 1;
-                const symbols = window.tickConfig.symbols;
-
-                for (let i = 0; i < cols; i++) {
-                    for (let j = 0; j < rows; j++) {
-                        const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
-                        ticks.push({
-                            baseX: i * window.tickConfig.spacing,
-                            baseY: j * window.tickConfig.spacing,
-                            symbol: randomSymbol,
-                            angle: 0,
-                            scale: 1,
-                            active: 0
-                        });
-                    }
-                }
-            }
-
-            window.addEventListener('resize', resizeCanvas);
-
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-            });
-
-            window.addEventListener('touchmove', (e) => {
-                if (e.touches.length > 0) {
-                    mouse.x = e.touches[0].clientX;
-                    mouse.y = e.touches[0].clientY;
-                }
-            }, { passive: true });
-
-            window.addEventListener('mouseout', () => {
-                mouse.x = -1000;
-                mouse.y = -1000;
-            });
-
-            resizeCanvas();
-
-            function lerp(start, end, amt) {
-                return (1 - amt) * start + amt * end;
-            }
-
-            // A helper to lerp angles correctly (shortest path)
-            function lerpAngle(a, b, t) {
-                let diff = b - a;
-                while (diff < -Math.PI) diff += Math.PI * 2;
-                while (diff > Math.PI) diff -= Math.PI * 2;
-                return a + diff * t;
-            }
-
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                const isDark = document.documentElement.classList.contains('dark');
-                const baseColor = isDark ? window.tickConfig.colorDark : window.tickConfig.colorLight;
-                const activeColor = isDark ? window.tickConfig.activeColorDark : window.tickConfig.activeColorLight;
-
-                ctx.font = `${window.tickConfig.fontSize}px "SF Mono", "JetBrains Mono", monospace`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-
-                ticks.forEach(tick => {
-                    const dx = mouse.x - tick.baseX;
-                    const dy = mouse.y - tick.baseY;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    let targetScale = 1;
-                    let targetAngle = 0; // Default angle
-                    let targetActive = 0;
-
-                    if (dist < window.tickConfig.mouseRadius) {
-                        // Point towards mouse
-                        targetAngle = Math.atan2(dy, dx);
-                        // Make symbol point appropriately based on its shape
-                        if (tick.symbol === '|' || tick.symbol === '+') {
-                            targetAngle += Math.PI / 2;
-                        }
-
-                        const force = (window.tickConfig.mouseRadius - dist) / window.tickConfig.mouseRadius;
-                        // Ease out the force for smoother scaling
-                        const smoothForce = force * force * (3 - 2 * force);
-                        targetScale = 1 + (smoothForce * (window.tickConfig.scaleForce - 1));
-                        targetActive = smoothForce;
-                    }
-
-                    // Lerp properties for smooth liquid effect
-                    tick.angle = lerpAngle(tick.angle, targetAngle, 0.12);
-                    tick.scale = lerp(tick.scale, targetScale, 0.15);
-                    tick.active = lerp(tick.active, targetActive, 0.15);
-
-                    ctx.save();
-                    ctx.translate(tick.baseX, tick.baseY);
-                    ctx.rotate(tick.angle);
-                    ctx.scale(tick.scale, tick.scale);
-
-                    if (tick.active > 0.05) {
-                        ctx.fillStyle = activeColor;
-                        ctx.globalAlpha = Math.min(1, tick.active * 1.5 + 0.2);
-                    } else {
-                        ctx.fillStyle = baseColor;
-                        ctx.globalAlpha = 1;
-                    }
-
-                    ctx.fillText(tick.symbol, 0, 0);
-                    ctx.restore();
-                });
-
-                requestAnimationFrame(animate);
-            }
-
-            animate();
-        }
-
         function initMobileMenu() {
             const menuBtn = document.getElementById('menuDotsBtn');
             const navLinks = document.getElementById('navLinks');
@@ -3431,7 +3531,7 @@
                     const targetLine = scrollY + windowHeight * 0.33;
                     let bestDist = Infinity;
                     sections.forEach(section => {
-                        const sectionTop = section.offsetTop;
+                        const sectionTop = section.getBoundingClientRect().top + scrollY;
                         const sectionBottom = sectionTop + section.offsetHeight;
                         // Check if targetLine is within or near this section
                         const dist = Math.abs(sectionTop - targetLine);
@@ -3445,7 +3545,7 @@
                     // Fallback: if nothing matched, pick the one we just scrolled past
                     if (!currentId) {
                         sections.forEach(section => {
-                            if (scrollY >= section.offsetTop - 200) {
+                            if (section.getBoundingClientRect().top <= 200) {
                                 currentId = section.getAttribute('id');
                             }
                         });
@@ -3512,10 +3612,10 @@
         function handleResize() {
             const components = document.querySelectorAll('.floating-component');
             components.forEach(component => {
-                let x = parseFloat(component.style.left);
-                let y = parseFloat(component.style.top);
-                if (x > window.innerWidth) component.style.left = `${window.innerWidth - component.width}px`;
-                if (y > window.innerHeight) component.style.top = `${window.innerHeight - component.height}px`;
+                let [x, y = 0] = component.style.translate.split(' ').map(parseFloat);
+                x = Math.min(x, window.innerWidth);
+                y = Math.min(y, window.innerHeight);
+                component.style.translate = `${x}px ${y}px`;
             });
         }
 
@@ -3525,14 +3625,6 @@
             cards.forEach(card => { card.style.height = 'auto'; });
             cards.forEach(card => { maxHeight = Math.max(maxHeight, card.offsetHeight); });
             cards.forEach(card => { card.style.height = `${maxHeight}px`; });
-        }
-
-        function normalizeProjectHeights() {
-            const projectCards = document.querySelectorAll('.project-card');
-            let maxHeight = 0;
-            projectCards.forEach(card => { card.style.height = 'auto'; });
-            projectCards.forEach(card => { maxHeight = Math.max(maxHeight, card.offsetHeight); });
-            projectCards.forEach(card => { card.style.height = `${maxHeight}px`; });
         }
 
         function initCardHoverFix() {
@@ -3726,6 +3818,7 @@
             }
         }
         document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
             renderEducation();
             renderExperience();
             renderProjects();
@@ -3733,7 +3826,6 @@
 
             initThemeToggle();
             initStarField();
-            initTickField();
             initBackToTop();
             initScrollSpy();
             initMobileMenu();
@@ -3743,19 +3835,19 @@
             initScrollContainerFix();
             initContactForm();
             initCardHoverFix();
+            initProjectSlides();
 
             setTimeout(() => {
                 normalizeCardHeights();
-                normalizeProjectHeights();
             }, 100);
 
             window.addEventListener('resize', () => {
                 handleResize();
                 normalizeCardHeights();
-                normalizeProjectHeights();
             });
         });
     </script>
+    <script src="antenna.js"></script>
    <a href="https://destroy.spritefusion.com/?from=badge" target="_blank">
   <img src="https://destroy.spritefusion.com/badge.svg" alt="Destroy this website" width="180" height="40" />
 </a>
